@@ -1,99 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EasyDrive - Car Booking</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyDrive | Car Rental & Booking</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <h1>EasyDrive 🚗</h1>
+  <header class="topbar">
+    <a class="brand" href="#home">🚗 EasyDrive</a>
     <nav>
-        <a href="#home">Home</a>
-        <a href="#cars">Our Cars</a>
-        <a href="#booking">Book Now</a>
+      <a href="#home">Home</a>
+      <a href="#cars">Cars</a>
+      <a href="#booking">Book a car</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#logs">Booking logs</a>
     </nav>
-</header>
+  </header>
 
-<section class="hero" id="home">
-    <h2>Find Your Perfect Ride</h2>
-    <p>Book your favourite car at an affordable price.</p>
-    <a href="#cars" class="btn">Explore Cars</a>
-</section>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">SIMPLE • SAFE • COMFORTABLE</span>
+        <h1>Your journey starts with the right car.</h1>
+        <p>Choose a car, select your dates and see your estimated rental amount instantly.</p>
+        <a class="primary-link" href="#cars">Explore available cars</a>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-car">🚘</div>
+        <p class="hero-panel-title">Easy booking. Clear pricing.</p>
+        <p class="muted">Manage demo bookings from your dashboard.</p>
+      </div>
+    </section>
 
-<section id="cars">
-    <h2>Available Cars</h2>
+    <section class="section" id="cars">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR FLEET</span><h2>Choose your car</h2></div>
+        <p class="muted">Rates are demo prices per day.</p>
+      </div>
+      <div class="car-grid" id="carGrid"></div>
+    </section>
 
-    <div class="car-container">
-
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600"
-                 alt="Sports car">
-            <h3>Chevrolet Camaro</h3>
-            <p>₹4,000 / day</p>
-            <button onclick="selectCar('Chevrolet Camaro')">
-                Book Now
-            </button>
+    <section class="section booking-section" id="booking">
+      <div class="section-heading">
+        <div><span class="eyebrow">RESERVE ONLINE</span><h2>Book your car</h2></div>
+        <p class="muted">The amount is calculated from pickup and return dates.</p>
+      </div>
+      <form id="bookingForm" class="booking-form">
+        <label>Customer name<input id="customerName" type="text" placeholder="Enter customer name" required></label>
+        <label>Phone number<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required></label>
+        <label>Select car<select id="carSelect" required><option value="">Choose a car</option></select></label>
+        <div class="form-row">
+          <label>Pickup date<input id="pickupDate" type="date" required></label>
+          <label>Return date<input id="returnDate" type="date" required></label>
         </div>
-
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"
-                 alt="Luxury car">
-            <h3>Porsche 911</h3>
-            <p>₹6,000 / day</p>
-            <button onclick="selectCar('Porsche 911')">
-                Book Now
-            </button>
+        <label>Pickup location<input id="location" type="text" placeholder="e.g. Hyderabad" required></label>
+        <div class="estimate">
+          <span>Estimated rental amount</span>
+          <strong id="estimatedAmount">₹0</strong>
+          <small id="durationText">Select a car and dates to calculate.</small>
         </div>
+        <button class="primary-button" type="submit">Confirm booking</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
 
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600"
-                 alt="Ford Mustang">
-            <h3>Ford Mustang</h3>
-            <p>₹5,000 / day</p>
-            <button onclick="selectCar('Ford Mustang')">
-                Book Now
-            </button>
-        </div>
+    <section class="section dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <div><span class="eyebrow">BUSINESS OVERVIEW</span><h2>Booking dashboard</h2></div>
+        <button class="secondary-button" id="exportCsv">Export booking logs (CSV)</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total bookings</span><strong id="totalBookings">0</strong><small>All booking records</small></article>
+        <article class="stat-card"><span>Total booking value</span><strong id="totalValue">₹0</strong><small>Value of all bookings</small></article>
+        <article class="stat-card"><span>Paid amount</span><strong id="paidAmount">₹0</strong><small>Marked as paid</small></article>
+        <article class="stat-card"><span>Pending amount</span><strong id="pendingAmount">₹0</strong><small>Not yet marked as paid</small></article>
+      </div>
+      <div class="dashboard-note">Demo dashboard: bookings are saved in this browser using local storage. “Mark paid” is a manual demo action; no real payment is collected.</div>
+    </section>
 
-    </div>
-</section>
+    <section class="section logs-section" id="logs">
+      <div class="section-heading">
+        <div><span class="eyebrow">RECORDS</span><h2>Booking logs</h2></div>
+        <input id="searchBookings" class="search-input" type="search" placeholder="Search name, phone or car">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Booking ID</th><th>Customer</th><th>Car</th><th>Dates</th><th>Days</th><th>Amount</th><th>Payment</th><th>Action</th></tr></thead>
+          <tbody id="bookingTableBody"><tr><td colspan="8" class="empty-state">No bookings yet. Create your first booking above.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-<section id="booking">
-    <h2>Book Your Car</h2>
-
-    <form id="bookingForm">
-        <input type="text" id="name"
-               placeholder="Enter your name" required>
-
-        <input type="tel" id="phone"
-               placeholder="Enter phone number"
-               pattern="[0-9]{10}" required>
-
-        <select id="car" required>
-            <option value="">Select Car</option>
-            <option>Chevrolet Camaro</option>
-            <option>Porsche 911</option>
-            <option>Ford Mustang</option>
-        </select>
-
-        <label>Pickup Date</label>
-        <input type="date" id="date" required>
-
-        <button type="submit">Confirm Booking</button>
-    </form>
-
-    <p id="message"></p>
-</section>
-
-<footer>
-    <p>© 2026 EasyDrive Car Booking. All rights reserved.</p>
-</footer>
-
-<script src="script.js"></script>
+  <footer><strong>EasyDrive 🚗</strong><span>Car booking demo project • Built for Git and DevOps practice</span></footer>
+  <script src="script.js"></script>
 </body>
 </html>
-
